@@ -16,6 +16,10 @@ This repository is the shop's website: a static site served by GitHub Pages, no 
 | `*.webp`, `og-cover.jpg` | Site images |
 | `robots.txt`, `sitemap.xml`, `404.html` | Search engines and error page |
 
+## Winter Loot Hunt
+
+`loot.json` drives the `#hunt` section: 8 tiers, clues and SHA-256 hashes of the discount codes (hidden codes never appear in the page source). To change a code, create it in Etsy and replace the tier's `hash` with the SHA-256 of the UPPERCASE code. `loot-hunt-pin.jpg` is the Pinterest image.
+
 ## Updating the site
 
 Edit `products.json` or `posts.json` on GitHub and commit; the site updates in a minute or two.
