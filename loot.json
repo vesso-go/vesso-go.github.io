@@ -1,0 +1,55 @@
+{
+ "ends": "2026-12-31T23:59:59-05:00",
+ "tiers": [
+  {
+   "tier": "Common",
+   "percent": 10,
+   "clue": "Right here, no digging needed.",
+   "hash": "b2fee1864bf7fd6ab9bc7c28996fbcd389c400aaead629d68dbde9caf1eb4963",
+   "code": "COMMON10"
+  },
+  {
+   "tier": "Uncommon",
+   "percent": 15,
+   "clue": "Read the announcement on our Etsy shop home page.",
+   "hash": "17e88a27fabd225d61034aedce2fadde9761502fd157f3ef3e459cf73b98e6f1",
+   "code": "UNCOMMON15"
+  },
+  {
+   "tier": "Rare",
+   "percent": 20,
+   "clue": "Tucked into the description of a 3D print kit on Etsy.",
+   "hash": "bfd600ec5b1f9c36fd5121b25861381692937dc5029493f4570f11ab4498747d"
+  },
+  {
+   "tier": "Epic",
+   "percent": 30,
+   "clue": "Buried at the very end of a mega bundle description on Etsy.",
+   "hash": "58052e909ade15f4c5528532bf640de4d335fe2aa494a48f8b413d35bdaa2f09"
+  },
+  {
+   "tier": "Legendary",
+   "percent": 40,
+   "clue": "Pinned on our Pinterest. Check the pin description.",
+   "hash": "5ac5402001db5958c0bfa60551bcb024c4dc672a75401c5a1155210e94d2a6be"
+  },
+  {
+   "tier": "Mythic",
+   "percent": 50,
+   "clue": "A reward inside the Etsy download message. Buy something to see it.",
+   "hash": "80108d3c332f529c4f8a34cffd91d07410134b620be7239c4061ddff3b627d91"
+  },
+  {
+   "tier": "Divine",
+   "percent": 60,
+   "clue": "Hidden in the description of one small, easy-to-miss bundle.",
+   "hash": "fb9300006e33cc05512d1ba19ef3212717d6261da2f5e6e2afef5f32ac709698"
+  },
+  {
+   "tier": "Godtier",
+   "percent": 75,
+   "clue": "I have teeth but never bite, I turn but never travel. Find my 1000-design bundle.",
+   "hash": "27ade83346f342186a95771b447032e490739c06911ed8c0e849bc1377ab452a"
+  }
+ ]
+}
