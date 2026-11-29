@@ -135,12 +135,31 @@ footer .logo{color:#fff}
 footer small{display:block;margin-top:40px;font-size:12px;color:#857d72}
 @media(max-width:700px){footer .cols{grid-template-columns:1fr}}
 .note{font-size:13px;color:var(--grey);margin-top:14px}
+/* loot hunt */
+.loot{background:var(--asphalt);color:var(--cream);border-radius:28px;padding:48px}
+.loot h2{color:#fff}.loot .lead{color:#d9d2c6;max-width:620px;margin:10px 0 0}
+.loot .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.loot .count{font:700 14px Archivo;letter-spacing:.08em;color:#ffb98f;text-transform:uppercase}
+.loot .count b{font-size:22px;color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(2,1fr)}.loot{padding:28px}}
+.tier{border-radius:16px;padding:16px;background:#26292d;box-shadow:inset 0 0 0 1px #3a3e43;min-height:132px;display:flex;flex-direction:column;gap:6px}
+.tier .nm{font:900 15px Archivo;letter-spacing:.08em;text-transform:uppercase;color:#9d968a}
+.tier .pc{font:900 30px/1 Archivo;color:#6e675e}
+.tier .cl{font-size:13px;color:#9d968a;margin-top:auto}
+.tier.on{background:linear-gradient(160deg,#3a2517,#26292d);box-shadow:inset 0 0 0 2px var(--orange)}
+.tier.on .nm{color:#ffb98f}.tier.on .pc{color:#fff}.tier.on .cl{color:#f2ede4}
+.tier code{font:700 14px/1.2 ui-monospace,Consolas,monospace;background:#0f1012;color:#fff;border-radius:8px;padding:6px 8px;display:inline-block;user-select:all}
+.loot form{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.loot input{flex:1;min-width:220px;border-radius:999px;border:0;padding:14px 20px;font:600 15px Inter;text-transform:uppercase;letter-spacing:.06em}
+.loot .msg{min-height:22px;margin-top:12px;font-weight:600;color:#ffb98f}
+.loot .fine{font-size:12.5px;color:#9d968a;margin-top:14px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#top">VESSO GO<small>GARAGE</small></a>
-  <nav class="links"><a href="#shop">Shop</a><a href="#kits">Model kits</a><a href="#bundles">Bundles</a><a href="#free">Free pack</a><a href="#guides">Guides</a><a href="#news">News</a><a class="btn navcta" href="https://www.etsy.com/shop/VESSOGO?utm_source=vessogo_site&utm_medium=nav" target="_blank" rel="noopener">Etsy shop</a></nav>
+  <nav class="links"><a href="#hunt">Loot Hunt</a><a href="#shop">Shop</a><a href="#kits">Model kits</a><a href="#bundles">Bundles</a><a href="#free">Free pack</a><a href="#guides">Guides</a><a href="#news">News</a><a class="btn navcta" href="https://www.etsy.com/shop/VESSOGO?utm_source=vessogo_site&utm_medium=nav" target="_blank" rel="noopener">Etsy shop</a></nav>
 </div></header>
 
 <main id="top">
@@ -165,6 +184,28 @@ footer small{display:block;margin-top:40px;font-size:12px;color:#857d72}
     <div><b>24</b><span>languages in our safety guides</span></div>
     <div><b>0 g</b><span>glue in our newest kits</span></div>
   </div></div>
+</section>
+
+<section id="hunt" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="loot">
+      <div class="top">
+        <div>
+          <div class="kick">Limited event · <span id="left">ends Dec 31</span></div>
+          <h2>Winter Loot Hunt</h2>
+          <p class="lead">Eight discount codes, from Common to Godtier, are hidden around the garage. The rarer the code, the bigger the discount on Etsy. Find one, type it below to add it to your collection, then use it at checkout.</p>
+        </div>
+        <div class="count"><b id="found">0</b> / 8 found</div>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <form id="lootform" autocomplete="off">
+        <input id="lootin" placeholder="Enter a code you found" aria-label="Enter a discount code you found" maxlength="24">
+        <button class="btn" type="submit">Unlock</button>
+      </form>
+      <div class="msg" id="lootmsg" role="status"></div>
+      <p class="fine">Codes work on VESSO GO Etsy listings only, while they last. Higher tiers have a limited number of uses. One code per order. Apply it at Etsy checkout.</p>
+    </div>
+  </div>
 </section>
 
 <section id="shop">
@@ -296,6 +337,28 @@ function render(c){const list=ITEMS.filter(p=>c==='all'||p.cat===c);const show=(
 fetch('products.json').then(r=>r.json()).then(d=>{ITEMS=d.items;render('all')});
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.c)});
 fetch('posts.json').then(r=>r.json()).then(d=>{document.getElementById('newsgrid').innerHTML=d.posts.slice(0,6).map(p=>`<a class="post" href="${p.link}" ${p.link.startsWith('http')?'target="_blank" rel="noopener"':''}><img src="${p.img}" alt="" loading="lazy"><div class="b"><small>${p.tag} · ${p.date}</small><h3>${p.title}</h3><p>${p.text}</p></div></a>`).join('')});
+/* Winter Loot Hunt: codes are checked by SHA-256 hash, so hidden tiers never appear in the page source */
+(function(){
+const KEY='vg_loot_found';let LOOT=null,found=[];
+try{found=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const $=id=>document.getElementById(id);
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function draw(){
+ $('tiers').innerHTML=LOOT.tiers.map(t=>{const on=found.includes(t.hash)||t.code;
+  return `<div class="tier ${on?'on':''}"><div class="nm">${t.tier}</div><div class="pc">${t.percent}% off</div>${on?`<div>${t.code?`<code>${t.code}</code>`:'<span class="cl">Unlocked ✓</span>'}</div>`:`<div class="cl">🔒 ${t.clue}</div>`}</div>`}).join('');
+ $('found').textContent=LOOT.tiers.filter(t=>found.includes(t.hash)||t.code).length}
+fetch('loot.json').then(r=>r.json()).then(d=>{LOOT=d;draw();
+ const ms=new Date(d.ends)-Date.now(),days=Math.ceil(ms/864e5);
+ $('left').textContent=ms<=0?'event ended':days<=1?'last day':days+' days left'});
+$('lootform').addEventListener('submit',async e=>{e.preventDefault();if(!LOOT)return;
+ const v=$('lootin').value.trim().toUpperCase();if(!v)return;
+ const h=await sha(v),t=LOOT.tiers.find(x=>x.hash===h),m=$('lootmsg');
+ if(!t){m.textContent='Not a valid code. Keep hunting!';return}
+ if(!found.includes(h)){found.push(h);try{localStorage.setItem(KEY,JSON.stringify(found))}catch(_){}}
+ m.textContent=`${t.tier} unlocked! Use ${v} at Etsy checkout for ${t.percent}% off.`;
+ $('lootin').value='';draw();
+ if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'loot-unlock-'+t.tier.toLowerCase(),title:'Loot unlock '+t.tier,event:true})});
+})();
 document.getElementById('dl').addEventListener('click',()=>{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'free-pack-download',title:'Free pack download',event:true})});
 </script>
 <script data-goatcounter="https://vesso-go.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
